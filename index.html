@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="ml">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>പണിയുണ്ട് | കേരളത്തിലെ ഫ്രീ ജോലി ബോർഡ്</title>
+<meta name="description" content="ജോലിക്കാരെ വേണ്ടവർ ഫ്രീയായി ഒഴിവ് ചേർക്കുന്നു, ജോലി തേടുന്നവർ നേരിട്ട് വിളിക്കുന്നു.">
+<meta property="og:title" content="പണിയുണ്ട് | ഫ്രീ ജോലി ബോർഡ്">
+<meta property="og:description" content="നിങ്ങളുടെ നാട്ടിലെ ഒഴിവുകൾ കാണാം, നേരിട്ട് വിളിക്കാം.">
+<base target="_top">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anek+Malayalam:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0f1b2d;--muted:#5b6b80;--line:#e3e9f1;--bg:#f5f8fc;--card:#fff;--a:#1d4ed8;--b:#06b6d4;--ok:#15803d;--warn:#b45309;--bad:#b91c1c;--r:14px}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:'Anek Malayalam',system-ui,sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.45}
+a{color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
+.wrap{max-width:720px;margin:0 auto;padding:0 16px}
+header{background:linear-gradient(120deg,var(--a),var(--b));color:#fff;padding:18px 0 22px}
+.brand{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand h1{margin:0;font-size:28px;font-weight:700;letter-spacing:.2px}
+.brand p{margin:2px 0 0;opacity:.9;font-size:15px}
+.post-btn{background:#fff;color:var(--a);border:0;border-radius:999px;padding:10px 16px;font-weight:600;cursor:pointer;white-space:nowrap}
+.follow{margin-top:14px;display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.14);border-radius:var(--r);padding:10px 12px;font-size:15px}
+.follow span{flex:1}
+.follow a{background:#fff;color:#c13584;text-decoration:none;font-weight:600;border-radius:999px;padding:6px 12px;white-space:nowrap}
+.warnbar{background:#fff7ed;border:1px solid #fed7aa;color:#7c2d12;border-radius:var(--r);padding:10px 12px;margin:14px 0;font-size:14.5px}
+.tools{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:14px 0 8px}
+.tools input,.tools select{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:12px;background:#fff}
+.tools input{grid-column:1/-1}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:4px 0 10px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 12px;white-space:nowrap;cursor:pointer;font-size:14.5px}
+.chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.count{color:var(--muted);font-size:14px;margin:4px 0 10px}
+.job{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px;margin-bottom:12px}
+.job.filled{background:#f8fafc}
+.job.filled h3,.job.filled .details{color:var(--muted)}
+.badge{display:inline-block;background:#dcfce7;color:#166534;border-radius:999px;padding:3px 10px;font-size:14px;font-weight:600;margin-left:6px;vertical-align:2px}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:#e8eef6;border-radius:12px;padding:4px;margin:14px 0 0}
+.tab{border:0;background:none;border-radius:9px;padding:9px 6px;font-weight:600;cursor:pointer;color:var(--muted);font-size:16px}
+.tab.on{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(15,27,45,.12)}
+.stat{display:none;background:#f0fdf4;border:1px solid #bbf7d0;color:#166534;border-radius:var(--r);padding:9px 12px;margin:0 0 14px;font-size:15px;font-weight:500}
+.submit.alt{background:#eef2f7;color:var(--ink)}
+.job.hl{border-color:var(--b);box-shadow:0 0 0 3px rgba(6,182,212,.2)}
+.job h3{margin:0;font-size:19px;font-weight:600}
+.meta{color:var(--muted);font-size:14.5px;margin-top:2px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.tag{background:#eef4ff;color:#1e3a8a;border-radius:8px;padding:3px 8px;font-size:13.5px}
+.tag.money{background:#ecfdf5;color:#065f46}
+.details{font-size:15px;margin:6px 0 10px;white-space:pre-line}
+.acts{display:flex;gap:8px;flex-wrap:wrap}
+.act{flex:1;min-width:96px;text-align:center;text-decoration:none;border-radius:10px;padding:10px;font-weight:600;border:0;cursor:pointer;font-size:15px}
+.call{background:var(--a);color:#fff}
+.wa{background:#16a34a;color:#fff}
+.share{background:#eef2f7}
+.report{background:none;border:0;color:var(--muted);font-size:13px;cursor:pointer;margin-top:8px;padding:0;text-decoration:underline}
+.empty{text-align:center;color:var(--muted);padding:36px 12px}
+.view{display:none}.view.on{display:block}
+.panel{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:16px;margin:16px 0}
+.panel h2{margin:0 0 4px;font-size:22px}
+.field{margin-top:12px}
+.field label{display:block;font-weight:500;margin-bottom:4px}
+.field small{color:var(--muted);font-weight:400}
+.field input,.field select,.field textarea{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:12px;background:#fff}
+.field textarea{min-height:86px;resize:vertical}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.check{display:flex;gap:10px;align-items:flex-start;margin-top:12px;font-size:15px}
+.check input{margin-top:4px;width:18px;height:18px;flex:none}
+.hp{position:absolute;left:-5000px;width:1px;height:1px;overflow:hidden}
+.submit{width:100%;margin-top:16px;background:linear-gradient(120deg,var(--a),var(--b));color:#fff;border:0;border-radius:12px;padding:13px;font-weight:600;font-size:17px;cursor:pointer}
+.submit:disabled{opacity:.6;cursor:wait}
+.msg{margin-top:12px;border-radius:10px;padding:10px 12px;font-size:15px;display:none}
+.msg.err{display:block;background:#fef2f2;color:var(--bad)}
+.msg.ok{display:block;background:#f0fdf4;color:var(--ok)}
+.code{font-size:28px;font-weight:700;letter-spacing:4px;text-align:center;background:#f1f5f9;border-radius:12px;padding:10px;margin:10px 0}
+.back{background:none;border:0;color:var(--a);cursor:pointer;padding:0;font-weight:500;margin-top:14px}
+.demo{background:#fefce8;border:1px solid #fde68a;color:#713f12;border-radius:10px;padding:8px 12px;font-size:14px;margin-top:12px}
+footer{color:var(--muted);font-size:13.5px;text-align:center;padding:24px 0 40px}
+footer a{color:var(--a)}
+.toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:var(--ink);color:#fff;border-radius:12px;padding:12px 14px;max-width:92vw;font-size:15px;display:none;gap:10px;align-items:center;z-index:9}
+.toast a{color:#67e8f9;font-weight:600;white-space:nowrap}
+@media (max-width:420px){.brand h1{font-size:24px}.row2{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="brand">
+      <div>
+        <h1 id="siteName">പണിയുണ്ട്</h1>
+        <p id="tagline">ഫ്രീ ജോലി ബോർഡ്. ഒഴിവ് കാണൂ, നേരിട്ട് വിളിക്കൂ.</p>
+      </div>
+      <button class="post-btn" id="topBtn" onclick="go(TAB === 'seek' ? 'seek' : 'post')">+ ഒഴിവ് ചേർക്കാം</button>
+    </div>
+    <div class="follow" id="followBar">
+      <span>പുതിയ ജോലികൾ ഓരോ ആഴ്ചയും റീലായി വരും.</span>
+      <a id="followLink" href="#" target="_blank" rel="noopener">Instagram-ൽ ഫോളോ</a>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div id="demoNote" class="demo" style="display:none">ഇത് ഡെമോ ആണ്. ബാക്കെൻഡ് ലിങ്ക് ചേർത്താൽ യഥാർത്ഥ ഒഴിവുകൾ കാണിക്കും.</div>
+
+  <!-- ലിസ്റ്റ് -->
+  <section id="v-list" class="view on">
+    <div class="tabs">
+      <button class="tab on" id="tab-job" onclick="setTab('job')">ജോലി ഒഴിവുകൾ</button>
+      <button class="tab" id="tab-seek" onclick="setTab('seek')">ജോലി തേടുന്നവർ</button>
+    </div>
+    <div class="warnbar"><b>ശ്രദ്ധിക്കുക:</b> ഒരു ജോലിക്കും ആർക്കും പണം കൊടുക്കരുത്.</div>
+    <div class="stat" id="stat"></div>
+    <div class="tools">
+      <input id="q" type="search" placeholder="ജോലി, സ്ഥലം, കട... തിരയാം" oninput="render()">
+      <select id="fDistrict" onchange="render()"></select>
+      <select id="fSort" onchange="render()">
+        <option value="new">പുതിയത് ആദ്യം</option>
+        <option value="old">പഴയത് ആദ്യം</option>
+      </select>
+    </div>
+    <div class="chips" id="chips"></div>
+    <div class="count" id="count"></div>
+    <div id="jobs"></div>
+  </section>
+
+  <!-- ഒഴിവ് ചേർക്കൽ -->
+  <section id="v-post" class="view">
+    <div class="panel">
+      <h2>ഒഴിവ് ചേർക്കാം, ഫ്രീ</h2>
+      <div class="meta">ചേർത്ത ഉടനെ സൈറ്റിൽ കാണിക്കും, 15 ദിവസം നിൽക്കും.</div>
+      <form id="postForm" autocomplete="on" novalidate>
+        <div class="field"><label>ജോലി <small>ഉദാ: സെയിൽസ് സ്റ്റാഫ്, ഡ്രൈവർ</small></label><input name="title" maxlength="60" required></div>
+        <div class="field"><label>സ്ഥാപനത്തിന്റെ പേര്</label><input name="shop" maxlength="60" required></div>
+        <div class="row2">
+          <div class="field"><label>സ്ഥലം</label><input name="place" maxlength="40" required placeholder="ഉദാ: മണ്ണാർക്കാട്"></div>
+          <div class="field"><label>ജില്ല</label><select name="district" id="pDistrict" required></select></div>
+        </div>
+        <div class="row2">
+          <div class="field"><label>ജോലി തരം</label><select name="category" id="pCategory"></select></div>
+          <div class="field"><label>എത്ര പേർ</label><input name="count" type="number" min="1" max="50" value="1"></div>
+        </div>
+        <div class="field"><label>ശമ്പളം <small>ഉദാ: ₹12,000 / മാസം</small></label><input name="salary" maxlength="40"></div>
+        <div class="field"><label>വിവരങ്ങൾ <small>സമയം, യോഗ്യത, താമസം... (ലിങ്കും വേറെ നമ്പറും വേണ്ട)</small></label><textarea name="details" maxlength="300"></textarea></div>
+        <div class="field"><label>വിളിക്കാനുള്ള നമ്പർ</label><input name="phone" type="tel" inputmode="numeric" maxlength="14" required placeholder="10 അക്ക മൊബൈൽ നമ്പർ"></div>
+        <label class="check"><input type="checkbox" name="whatsapp" checked> ഈ നമ്പറിൽ വാട്സാപ്പ് ഉണ്ട്</label>
+        <div class="hp" aria-hidden="true"><label>Website<input name="website" tabindex="-1" autocomplete="off"></label></div>
+        <label class="check"><input type="checkbox" name="consentPhone"> ഈ നമ്പർ സൈറ്റിൽ എല്ലാവർക്കും കാണിക്കും എന്ന് എനിക്കറിയാം, അതിന് ഞാൻ സമ്മതിക്കുന്നു.</label>
+        <label class="check"><input type="checkbox" name="consentNoFee"> ജോലി തരാൻ ഞാൻ ആരോടും പണം വാങ്ങില്ല.</label>
+        <label class="check"><input type="checkbox" name="consentAdult"> ഈ ജോലി 18 വയസ്സ് കഴിഞ്ഞവർക്ക് മാത്രമാണ്, ഇത് ഒരു യഥാർത്ഥ ഒഴിവാണ്.</label>
+        <button class="submit" id="submitBtn" type="submit">ഒഴിവ് പ്രസിദ്ധീകരിക്കാം</button>
+        <div class="msg" id="postMsg"></div>
+      </form>
+      <button class="back" onclick="go('list')">← ഒഴിവുകളിലേക്ക്</button>
+    </div>
+  </section>
+
+  <!-- ജോലി തേടുന്നവർ: പേര് ചേർക്കൽ -->
+  <section id="v-seek" class="view">
+    <div class="panel">
+      <h2>ജോലി വേണോ? പേര് ചേർക്കാം, ഫ്രീ</h2>
+      <div class="meta">കടക്കാർ ലിസ്റ്റ് കണ്ട് നിങ്ങളെ നേരിട്ട് വിളിക്കും. 15 ദിവസം നിൽക്കും.</div>
+      <div class="warnbar">ജോലി തരാൻ ആരെങ്കിലും പണം ചോദിച്ചാൽ കൊടുക്കരുത്.</div>
+      <form id="seekForm" autocomplete="on" novalidate>
+        <div class="field"><label>നിങ്ങളുടെ പേര്</label><input name="shop" maxlength="60" required></div>
+        <div class="field"><label>വേണ്ട ജോലി <small>ഉദാ: സെയിൽസ്, ഡ്രൈവർ, അക്കൗണ്ടന്റ്</small></label><input name="title" maxlength="60" required></div>
+        <div class="row2">
+          <div class="field"><label>സ്ഥലം</label><input name="place" maxlength="40" required placeholder="ഉദാ: മണ്ണാർക്കാട്"></div>
+          <div class="field"><label>ജില്ല</label><select name="district" id="sDistrict" required></select></div>
+        </div>
+        <div class="row2">
+          <div class="field"><label>ജോലി തരം</label><select name="category" id="sCategory"></select></div>
+          <div class="field"><label>പരിചയം <small>ഉദാ: 2 വർഷം</small></label><input name="salary" maxlength="40" placeholder="പരിചയമില്ല"></div>
+        </div>
+        <div class="field"><label>കുറിപ്പ് <small>പഠിച്ചത്, ലൈസൻസ്, സമയം... (ലിങ്കും വേറെ നമ്പറും വേണ്ട)</small></label><textarea name="details" maxlength="300"></textarea></div>
+        <div class="field"><label>വിളിക്കാനുള്ള നമ്പർ</label><input name="phone" type="tel" inputmode="numeric" maxlength="14" required placeholder="10 അക്ക മൊബൈൽ നമ്പർ"></div>
+        <label class="check"><input type="checkbox" name="whatsapp" checked> ഈ നമ്പറിൽ വാട്സാപ്പ് ഉണ്ട്</label>
+        <div class="hp" aria-hidden="true"><label>Website<input name="website" tabindex="-1" autocomplete="off"></label></div>
+        <label class="check"><input type="checkbox" name="consentPhone"> എന്റെ നമ്പർ ജോലി തരുന്നവർക്ക് കാണാനും വിളിക്കാനും പറ്റും എന്ന് എനിക്കറിയാം, അതിന് ഞാൻ സമ്മതിക്കുന്നു.</label>
+        <label class="check"><input type="checkbox" name="consentAdult"> എനിക്ക് 18 വയസ്സ് കഴിഞ്ഞു, തന്ന വിവരങ്ങൾ ശരിയാണ്.</label>
+        <button class="submit" id="seekBtn" type="submit">പേര് ചേർക്കാം</button>
+        <div class="msg" id="seekMsg"></div>
+      </form>
+      <button class="back" onclick="go('list')">← ലിസ്റ്റിലേക്ക്</button>
+    </div>
+  </section>
+
+  <!-- വിജയം -->
+  <section id="v-done" class="view">
+    <div class="panel">
+      <h2 id="doneTitle">ഒഴിവ് സൈറ്റിൽ വന്നു 🎉</h2>
+      <p id="doneText">ആളെ കിട്ടിയാൽ "ആളെ കിട്ടി" എന്ന് അടയാളപ്പെടുത്താനും ഒഴിവ് നീക്കാനും ഈ കോഡ് വേണം. സ്ക്രീൻഷോട്ട് എടുത്ത് വെക്കൂ:</p>
+      <div class="code" id="doneCode">------</div>
+      <p class="meta">പിന്നീട് മാറ്റാനുള്ള ലിങ്ക്: <a id="removeLink" href="#"></a></p>
+      <div class="acts">
+        <button class="act wa" onclick="shareDone()">വാട്സാപ്പിൽ ഷെയർ ചെയ്യാം</button>
+        <a class="act share" id="doneFollow" href="#" target="_blank" rel="noopener">Instagram-ൽ ഫോളോ</a>
+      </div>
+      <button class="back" onclick="go('list')">← ഒഴിവുകളിലേക്ക്</button>
+    </div>
+  </section>
+
+  <!-- നീക്കൽ -->
+  <section id="v-remove" class="view">
+    <div class="panel">
+      <h2 id="rmTitle">ആളെ കിട്ടിയോ?</h2>
+      <div class="meta" id="rmText">ചേർത്തപ്പോൾ കിട്ടിയ 6 അക്ക കോഡ് നൽകൂ. "ആളെ കിട്ടി" അമർത്തിയാൽ സൈറ്റിൽ അങ്ങനെ കാണിക്കും, പിന്നെ വിളികൾ വരില്ല.</div>
+      <div class="field"><label>കോഡ്</label><input id="removeCode" inputmode="numeric" maxlength="6"></div>
+      <button class="submit" id="rmFilled" onclick="changeJob('filled')">✓ ആളെ കിട്ടി</button>
+      <button class="submit alt" onclick="changeJob('remove')">സൈറ്റിൽ നിന്ന് പൂർണ്ണമായി നീക്കാം</button>
+      <div class="msg" id="removeMsg"></div>
+      <button class="back" onclick="go('list')">← ഒഴിവുകളിലേക്ക്</button>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap">
+  ഈ സൈറ്റ് ഒഴിവുകൾ കാണിക്കുക മാത്രമാണ് ചെയ്യുന്നത്. സ്ഥാപനത്തെക്കുറിച്ച് സ്വയം അന്വേഷിച്ച് ഉറപ്പിക്കുക.
+</footer>
+
+<div class="toast" id="toast"><span>പുതിയ ജോലികൾ ആദ്യം അറിയാൻ ഫോളോ ചെയ്യൂ</span><a id="toastLink" href="#" target="_blank" rel="noopener">ഫോളോ</a></div>
+
+<script>
+/* ===== സെറ്റിംഗ്സ്: ഇവിടെ മാത്രം മാറ്റിയാൽ മതി ===== */
+const CONFIG = {
+  API_URL: 'https://script.google.com/macros/s/AKfycbzXf3qn56OUPIUQC7zHiEjRMY_s3-ASsHbHUnpKzFYsBtupJn5j3uCOHWDn4T5cTJ61/exec',                         // Apps Script Web app URL ഇവിടെ പേസ്റ്റ് ചെയ്യുക
+  SITE_NAME: 'പണിയുണ്ട്',
+  INSTAGRAM: 'creator_kerala__'        // ഫോളോ ബട്ടൺ പോകുന്ന അക്കൗണ്ട്
+};
+/* ================================================ */
+
+const DISTRICTS = [['Thiruvananthapuram','തിരുവനന്തപുരം'],['Kollam','കൊല്ലം'],['Pathanamthitta','പത്തനംതിട്ട'],['Alappuzha','ആലപ്പുഴ'],['Kottayam','കോട്ടയം'],['Idukki','ഇടുക്കി'],['Ernakulam','എറണാകുളം'],['Thrissur','തൃശ്ശൂർ'],['Palakkad','പാലക്കാട്'],['Malappuram','മലപ്പുറം'],['Kozhikode','കോഴിക്കോട്'],['Wayanad','വയനാട്'],['Kannur','കണ്ണൂർ'],['Kasaragod','കാസർഗോഡ്']];
+const CATS = [['shop','കട / സെയിൽസ്'],['driver','ഡ്രൈവർ'],['hotel','ഹോട്ടൽ / കിച്ചൺ'],['office','ഓഫീസ് / അക്കൗണ്ട്സ്'],['teacher','ടീച്ചർ'],['hospital','ഹോസ്പിറ്റൽ / നഴ്സിംഗ്'],['technician','ടെക്നീഷ്യൻ'],['delivery','ഡെലിവറി'],['construction','കൺസ്ട്രക്ഷൻ'],['beauty','ബ്യൂട്ടി / ടെയ്‌ലറിംഗ്'],['other','മറ്റുള്ളവ']];
+const ERR = {
+  phone:'ശരിയായ 10 അക്ക മൊബൈൽ നമ്പർ നൽകൂ.', missing:'ജോലി, സ്ഥാപനം, സ്ഥലം എന്നിവ നിർബന്ധമാണ്.',
+  district:'ജില്ല തിരഞ്ഞെടുക്കൂ.', consent:'എല്ലാ സമ്മതങ്ങളും ടിക്ക് ചെയ്യണം.',
+  banned:'പണം, നിക്ഷേപം, ടാസ്ക് പോലുള്ള വാക്കുകൾ ഉള്ള ഒഴിവുകൾ ഇവിടെ ചേർക്കാൻ പറ്റില്ല.',
+  link:'വിവരത്തിൽ ലിങ്കോ വേറെ ഫോൺ നമ്പറോ വേണ്ട. മുകളിലെ നമ്പർ മാത്രം മതി.',
+  limit_day:'ഒരു നമ്പറിൽ നിന്ന് ഒരു ദിവസം 3 എണ്ണം വരെ മാത്രം.', limit_active:'ഒരു നമ്പറിന് ഒരേ സമയം 5 എണ്ണം വരെ മാത്രം.',
+  duplicate:'ഇത് ഇതിനകം സൈറ്റിലുണ്ട്.', too_fast:'ഒരു നിമിഷം കഴിഞ്ഞ് വീണ്ടും ശ്രമിക്കൂ.', spam:'ശ്രമം പരാജയപ്പെട്ടു.',
+  wrong_code:'കോഡ് തെറ്റാണ്.', not_active:'ഈ ഒഴിവ് ഇപ്പോൾ സൈറ്റിൽ ഇല്ല.', network:'ഇന്റർനെറ്റ് പ്രശ്നം. വീണ്ടും ശ്രമിക്കൂ.', server_busy:'തിരക്കാണ്, വീണ്ടും ശ്രമിക്കൂ.'
+};
+const BANNED = ['registration fee','reg fee','joining fee','processing fee','security deposit','deposit','advance amount','pay first','investment','invest','crypto','bitcoin','forex','trading','telegram','task based','daily task','like and earn','earn daily','work from home','part time earn','mlm','network marketing','loan','lottery','രജിസ്ട്രേഷൻ ഫീസ്','ജോയിനിംഗ് ഫീസ്','ഡെപ്പോസിറ്റ്','നിക്ഷേപ','പണം അടയ്ക്ക','പൈസ അടയ്ക്ക','വീട്ടിലിരുന്ന്','ടാസ്ക്','ലോൺ','ട്രേഡിംഗ്'];
+
+const GAS = !!(window.google && google.script && google.script.run);   // Apps Script-ൽ നിന്ന് തുറന്നാൽ
+const DEMO = !CONFIG.API_URL && !GAS;
+let SITE = '';
+function gas(fn, arg) {
+  return new Promise((res, rej) => { const r = google.script.run.withSuccessHandler(res).withFailureHandler(rej); arg === undefined ? r[fn]() : r[fn](arg); });
+}
+function link(k, v) { return GAS ? siteUrl() + '?' + k + '=' + v : siteUrl() + '#' + k + '=' + v; }
+const dName = k => (DISTRICTS.find(d => d[0] === k) || [k, k])[1];
+const cName = k => (CATS.find(c => c[0] === k) || [k, 'മറ്റുള്ളവ'])[1];
+const $ = id => document.getElementById(id);
+let JOBS = [], FILLED = { job: 0, seek: 0 }, TAB = localStorage.getItem('tab') === 'seek' ? 'seek' : 'job', CAT = 'all', startedAt = Date.now(), lastDone = null, removeId = null;
+const clientId = localStorage.getItem('pc') || (() => { const v = Math.random().toString(36).slice(2, 12); localStorage.setItem('pc', v); return v; })();
+
+function el(tag, cls, text) { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+function igUrl(h) { return 'https://www.instagram.com/' + encodeURIComponent(h) + '/'; }
+function siteUrl() { return SITE || location.href.split('#')[0]; }
+function ago(iso) {
+  const d = Math.floor((Date.now() - new Date(iso).getTime()) / 864e5);
+  return d <= 0 ? 'ഇന്ന്' : d === 1 ? 'ഇന്നലെ' : d + ' ദിവസം മുമ്പ്';
+}
+
+function setup() {
+  document.title = CONFIG.SITE_NAME + ' | കേരളത്തിലെ ഫ്രീ ജോലി ബോർഡ്';
+  $('siteName').textContent = CONFIG.SITE_NAME;
+  if (CONFIG.INSTAGRAM) {
+    [$('followLink'), $('doneFollow'), $('toastLink')].forEach(a => a.href = igUrl(CONFIG.INSTAGRAM));
+    $('followLink').textContent = '@' + CONFIG.INSTAGRAM + ' ഫോളോ';
+  } else { $('followBar').style.display = 'none'; $('doneFollow').style.display = 'none'; }
+
+  const fd = $('fDistrict'); fd.appendChild(new Option('എല്ലാ ജില്ലകളും', ''));
+  const pd = $('pDistrict'), sd = $('sDistrict');
+  [pd, sd].forEach(x => x.appendChild(new Option('തിരഞ്ഞെടുക്കൂ', '')));
+  DISTRICTS.forEach(([k, v]) => { fd.appendChild(new Option(v, k)); pd.appendChild(new Option(v, k)); sd.appendChild(new Option(v, k)); });
+  const saved = localStorage.getItem('district'); if (saved) fd.value = saved;
+  fd.addEventListener('change', () => localStorage.setItem('district', fd.value));
+  const pc = $('pCategory'), sc = $('sCategory'); CATS.forEach(([k, v]) => { pc.appendChild(new Option(v, k)); sc.appendChild(new Option(v, k)); });
+  const chips = $('chips');
+  [['all', 'എല്ലാം']].concat(CATS).forEach(([k, v]) => {
+    const c = el('button', 'chip' + (k === 'all' ? ' on' : ''), v);
+    c.onclick = () => { CAT = k; [...chips.children].forEach(x => x.classList.remove('on')); c.classList.add('on'); render(); };
+    chips.appendChild(c);
+  });
+  if (DEMO) $('demoNote').style.display = 'block';
+  $('postForm').addEventListener('submit', ev => submitPost(ev, 'job'));
+  $('seekForm').addEventListener('submit', ev => submitPost(ev, 'seek'));
+  setTab(TAB, true);
+  window.addEventListener('hashchange', route);
+  if (GAS && google.script.url) {
+    google.script.url.getLocation(loc => {
+      const p = loc.parameter || {};
+      if (p.p === 'post') location.hash = 'post';
+      else if (p.p === 'seek') location.hash = 'seek';
+      else if (p.t === 'seek') setTab('seek');
+      else if (p.job) location.hash = 'job=' + p.job;
+      else if (p.remove) location.hash = 'remove=' + p.remove;
+      route();
+    });
+  } else {
+    const p = new URLSearchParams(location.search);
+    if (!location.hash) {
+      if (p.get('p') === 'post') location.hash = 'post';
+      else if (p.get('p') === 'seek') location.hash = 'seek';
+      else if (p.get('t') === 'seek') setTab('seek');
+      else if (p.get('job')) location.hash = 'job=' + p.get('job');
+      else if (p.get('remove')) location.hash = 'remove=' + p.get('remove');
+    }
+    route();
+  }
+  load();
+}
+
+function route() {
+  const h = location.hash.slice(1);
+  if (h === 'post') return show('post');
+  if (h === 'seek') return show('seek');
+  if (h === 'seekers') { setTab('seek'); return show('list'); }
+  if (h === 'done') return lastDone ? show('done') : show('list');
+  if (h.startsWith('remove=')) { removeId = h.slice(7); rmLabels(); return show('remove'); }
+  show('list');
+  if (h.startsWith('job=')) highlight(h.slice(4));
+}
+function show(v) {
+  document.querySelectorAll('.view').forEach(s => s.classList.toggle('on', s.id === 'v-' + v));
+  if (v === 'post' || v === 'seek') startedAt = Date.now();
+  window.scrollTo(0, 0);
+}
+function setTab(t, quiet) {
+  TAB = t; localStorage.setItem('tab', t);
+  $('tab-job').classList.toggle('on', t === 'job'); $('tab-seek').classList.toggle('on', t === 'seek');
+  $('topBtn').textContent = t === 'seek' ? '+ ജോലി തേടാം' : '+ ഒഴിവ് ചേർക്കാം';
+  $('q').placeholder = t === 'seek' ? 'ജോലി, സ്ഥലം, പേര്... തിരയാം' : 'ജോലി, സ്ഥലം, കട... തിരയാം';
+  if (!quiet) render();
+}
+// ജോലി തേടുന്നയാളുടേതാണോ കടക്കാരന്റേതാണോ എന്ന് നോക്കി "മാറ്റാം" പേജിലെ വാക്കുകൾ
+function rmLabels() {
+  const j = JOBS.find(x => x.id === removeId), seek = j && j.type === 'seek';
+  $('rmTitle').textContent = seek ? 'ജോലി കിട്ടിയോ?' : 'ആളെ കിട്ടിയോ?';
+  $('rmFilled').textContent = seek ? '✓ ജോലി കിട്ടി' : '✓ ആളെ കിട്ടി';
+  $('rmText').textContent = 'ചേർത്തപ്പോൾ കിട്ടിയ 6 അക്ക കോഡ് നൽകൂ. "' + (seek ? 'ജോലി കിട്ടി' : 'ആളെ കിട്ടി') + '" അമർത്തിയാൽ സൈറ്റിൽ അങ്ങനെ കാണിക്കും, പിന്നെ വിളികൾ വരില്ല.';
+}
+function go(v) { location.hash = v === 'list' ? '' : v; if (v === 'list') show('list'); }
+
+async function load() {
+  const cached = localStorage.getItem('jobsCache');
+  if (cached) { try { JOBS = JSON.parse(cached); render(); } catch (e) {} }
+  if (DEMO) { JOBS = demoJobs(); FILLED = { job: JOBS.filter(j => j.filled && j.type !== 'seek').length, seek: JOBS.filter(j => j.filled && j.type === 'seek').length }; render(); return; }
+  if (GAS) {
+    try {
+      const j = await gas('apiInit');
+      if (j && j.ok) { SITE = j.url || ''; JOBS = j.jobs; FILLED = j.filled && typeof j.filled === 'object' ? j.filled : { job: 0, seek: 0 }; if (removeId) rmLabels(); localStorage.setItem('jobsCache', JSON.stringify(JOBS)); render(); if (location.hash.startsWith('#job=')) highlight(location.hash.slice(5)); }
+    } catch (e) { if (!JOBS.length) $('jobs').replaceChildren(el('div', 'empty', ERR.network)); }
+    return;
+  }
+  try {
+    const r = await fetch(CONFIG.API_URL + '?action=list', { cache: 'no-store' });
+    const j = await r.json();
+    if (j.ok) { JOBS = j.jobs; FILLED = j.filled && typeof j.filled === 'object' ? j.filled : { job: 0, seek: 0 }; if (removeId) rmLabels(); localStorage.setItem('jobsCache', JSON.stringify(JOBS)); render(); }
+  } catch (e) { if (!JOBS.length) $('jobs').replaceChildren(el('div', 'empty', ERR.network)); }
+}
+
+function render() {
+  const q = $('q').value.trim().toLowerCase(), d = $('fDistrict').value;
+  const seek = TAB === 'seek';
+  let list = JOBS.filter(j => ((j.type === 'seek') === seek) && (!d || j.district === d) && (CAT === 'all' || j.category === CAT) &&
+    (!q || [j.title, j.shop, j.place, j.details, j.salary, dName(j.district), cName(j.category)].join(' ').toLowerCase().includes(q)));
+  list.sort((a, b) => (a.filled - b.filled) || ($('fSort').value === 'old' ? a.created.localeCompare(b.created) : b.created.localeCompare(a.created)));
+  const open = list.filter(j => !j.filled).length, done = list.length - open;
+  $('count').textContent = seek
+    ? open + ' പേർ ജോലി തേടുന്നു' + (done ? ' · ' + done + ' പേർക്ക് ജോലി കിട്ടി' : '')
+    : open + ' ഒഴിവുകൾ' + (done ? ' · ' + done + ' എണ്ണത്തിന് ആളെ കിട്ടി' : '');
+  const st = $('stat'), n = FILLED[TAB] || 0;
+  if (n > 0) { st.textContent = '🎉 ഇതുവരെ ' + n + (seek ? ' പേർക്ക് ഈ സൈറ്റ് വഴി ജോലി കിട്ടി' : ' ഒഴിവുകൾക്ക് ഈ സൈറ്റ് വഴി ആളെ കിട്ടി'); st.style.display = 'block'; } else st.style.display = 'none';
+  const box = $('jobs'); box.replaceChildren();
+  if (!list.length) {
+    const e = el('div', 'empty'); e.appendChild(el('div', '', seek ? 'ഇപ്പോൾ ഇവിടെ ആരുമില്ല.' : 'ഇപ്പോൾ ഇവിടെ ഒഴിവുകളില്ല.'));
+    const b = el('button', 'post-btn', seek ? '+ ജോലി തേടി പേര് ചേർക്കാം' : '+ ആദ്യത്തെ ഒഴിവ് ചേർക്കാം'); b.style.marginTop = '12px'; b.style.border = '1px solid var(--line)'; b.onclick = () => go(seek ? 'seek' : 'post');
+    e.appendChild(b); box.appendChild(e); return;
+  }
+  list.forEach(j => box.appendChild(card(j)));
+}
+
+function card(j) {
+  const seek = j.type === 'seek';
+  const c = el('article', 'job' + (j.filled ? ' filled' : '')); c.id = 'job-' + j.id;
+  const h = el('h3', '', seek ? j.title + ' ജോലി വേണം' : j.title);
+  if (j.filled) h.appendChild(el('span', 'badge', seek ? '✓ ജോലി കിട്ടി' : '✓ ആളെ കിട്ടി'));
+  c.appendChild(h);
+  c.appendChild(el('div', 'meta', j.shop + ' · ' + j.place + ', ' + dName(j.district)));
+  const t = el('div', 'tags');
+  if (j.salary) t.appendChild(el('span', 'tag money', seek ? 'പരിചയം: ' + j.salary : String(j.salary)));
+  t.appendChild(el('span', 'tag', cName(j.category)));
+  if (Number(j.count) > 1 && !j.filled) t.appendChild(el('span', 'tag', j.count + ' പേരെ വേണം'));
+  t.appendChild(el('span', 'tag', ago(j.created)));
+  c.appendChild(t);
+  if (j.details) c.appendChild(el('div', 'details', j.details));
+  if (j.filled) return c;   // ആളെ / ജോലി കിട്ടിയതിന് വിളി ബട്ടൺ വേണ്ട
+  const a = el('div', 'acts');
+  const call = el('a', 'act call', 'വിളിക്കാം'); call.href = 'tel:+91' + j.phone; call.onclick = nudge; a.appendChild(call);
+  if (j.whatsapp) {
+    const w = el('a', 'act wa', 'വാട്സാപ്പ്');
+    w.href = 'https://wa.me/91' + j.phone + '?text=' + encodeURIComponent(seek
+      ? CONFIG.SITE_NAME + ' സൈറ്റിൽ നിങ്ങൾ "' + j.title + '" ജോലി തേടുന്നത് കണ്ടു. ഞങ്ങളുടെ സ്ഥാപനത്തിൽ ഒഴിവുണ്ട്.'
+      : CONFIG.SITE_NAME + ' സൈറ്റിൽ കണ്ട "' + j.title + '" ജോലിയെക്കുറിച്ച് അറിയാൻ ആണ്.');
+    w.target = '_blank'; w.rel = 'noopener'; w.onclick = nudge; a.appendChild(w);
+  }
+  const s = el('button', 'act share', 'ഷെയർ'); s.onclick = () => shareJob(j); a.appendChild(s);
+  c.appendChild(a);
+  const mine = localStorage.getItem('code_' + j.id);
+  if (mine) { const m = el('button', 'report', seek ? 'ഇത് നിങ്ങളുടേതാണ്. ജോലി കിട്ടിയോ? ഇവിടെ അമർത്തൂ' : 'ഇത് നിങ്ങളുടെ ഒഴിവാണ്. ആളെ കിട്ടിയോ? ഇവിടെ അമർത്തൂ'); m.onclick = () => { location.hash = 'remove=' + j.id; setTimeout(() => $('removeCode').value = mine, 50); }; c.appendChild(m); }
+  else { const r = el('button', 'report', seek ? 'ഇത് വ്യാജമാണോ? റിപ്പോർട്ട് ചെയ്യാം' : 'ഇത് തട്ടിപ്പാണോ? റിപ്പോർട്ട് ചെയ്യാം'); r.onclick = () => report(j, r); c.appendChild(r); }
+  return c;
+}
+
+function highlight(id) {
+  const j = JOBS.find(x => x.id === id); if (j && (j.type === 'seek' ? 'seek' : 'job') !== TAB) setTab(j.type === 'seek' ? 'seek' : 'job');
+  const tryIt = n => { const c = $('job-' + id); if (c) { c.classList.add('hl'); c.scrollIntoView({ block: 'center' }); } else if (n < 20) setTimeout(() => tryIt(n + 1), 300); };
+  tryIt(0);
+}
+
+function nudge() {
+  if (!CONFIG.INSTAGRAM || sessionStorage.getItem('nudged')) return;
+  sessionStorage.setItem('nudged', '1');
+  setTimeout(() => { const t = $('toast'); t.style.display = 'flex'; setTimeout(() => t.style.display = 'none', 7000); }, 1500);
+}
+
+function shareText(j) { return (j.type === 'seek' ? j.title + ' ജോലി തേടുന്നു: ' + j.shop + ', ' : j.title + ' ഒഴിവ്, ') + j.place + (j.salary ? ' (' + j.salary + ')' : '') + '. വിളിക്കാൻ: '; }
+async function shareJob(j) {
+  const url = link('job', j.id), text = shareText(j);
+  if (navigator.share) { try { await navigator.share({ title: j.title, text: text, url: url }); return; } catch (e) { return; } }
+  window.open('https://wa.me/?text=' + encodeURIComponent(text + url), '_blank', 'noopener');
+}
+function shareDone() {
+  if (!lastDone) return;
+  window.open('https://wa.me/?text=' + encodeURIComponent((lastDone.type === 'seek' ? 'എനിക്ക് ജോലി വേണം: ' : 'ഞങ്ങൾക്ക് ആളെ വേണം: ') + lastDone.title + ', ' + lastDone.place + '. വിവരങ്ങൾ: ' + link('job', lastDone.id)), '_blank', 'noopener');
+}
+
+async function api(body) {
+  if (DEMO) return demoApi(body);
+  if (GAS) return gas('apiCall', body);
+  const r = await fetch(CONFIG.API_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(body) });
+  return r.json();
+}
+
+function localCheck(f) {
+  const phone = f.phone.replace(/\D/g, '').replace(/^(91|0)(?=\d{10}$)/, '');
+  if (f.title.trim().length < 3 || f.shop.trim().length < 2 || f.place.trim().length < 2) return 'missing';
+  if (!f.district) return 'district';
+  if (!/^[6-9]\d{9}$/.test(phone)) return 'phone';
+  if (!(f.consentPhone && f.consentAdult && (f.type === 'seek' || f.consentNoFee))) return 'consent';
+  const all = [f.title, f.shop, f.place, f.salary, f.details].join(' ').toLowerCase();
+  if (BANNED.some(w => all.includes(w))) return 'banned';
+  const t2 = [f.title, f.shop, f.place, f.details].join(' ');
+  if (/(https?:\/\/|www\.|\.com|\.in\b|wa\.me|t\.me|bit\.ly)/i.test(t2) || /\d[\d\s-]{8,}\d/.test(t2)) return 'link';
+  return null;
+}
+
+async function submitPost(ev, type) {
+  ev.preventDefault();
+  const seek = type === 'seek', fm = ev.target, msg = $(seek ? 'seekMsg' : 'postMsg'), btn = $(seek ? 'seekBtn' : 'submitBtn');
+  const label = btn.textContent;
+  const f = Object.fromEntries(new FormData(fm).entries());
+  ['whatsapp', 'consentPhone', 'consentNoFee', 'consentAdult'].forEach(k => f[k] = fm.elements[k] ? fm.elements[k].checked : false);
+  f.type = type;
+  msg.className = 'msg';
+  const bad = localCheck(f);
+  if (bad) { msg.textContent = ERR[bad]; msg.className = 'msg err'; return; }
+  btn.disabled = true; btn.textContent = 'ചേർക്കുന്നു...';
+  try {
+    const res = await api(Object.assign({ action: 'post', startedAt: startedAt }, f));
+    if (!res.ok) { msg.textContent = ERR[res.error] || ERR.network; msg.className = 'msg err'; return; }
+    lastDone = { id: res.id, title: f.title.trim(), place: f.place.trim(), type: type };
+    $('doneTitle').textContent = seek ? 'നിങ്ങളുടെ പേര് സൈറ്റിൽ വന്നു 🎉' : 'ഒഴിവ് സൈറ്റിൽ വന്നു 🎉';
+    $('doneText').textContent = seek
+      ? 'ജോലി കിട്ടിയാൽ "ജോലി കിട്ടി" എന്ന് അടയാളപ്പെടുത്താനും പേര് നീക്കാനും ഈ കോഡ് വേണം. സ്ക്രീൻഷോട്ട് എടുത്ത് വെക്കൂ:'
+      : 'ആളെ കിട്ടിയാൽ "ആളെ കിട്ടി" എന്ന് അടയാളപ്പെടുത്താനും ഒഴിവ് നീക്കാനും ഈ കോഡ് വേണം. സ്ക്രീൻഷോട്ട് എടുത്ത് വെക്കൂ:';
+    setTab(type, true);
+    localStorage.setItem('code_' + res.id, res.removeCode);
+    $('doneCode').textContent = res.removeCode;
+    const rl = link('remove', res.id); $('removeLink').href = rl; $('removeLink').textContent = rl;
+    fm.reset(); localStorage.removeItem('jobsCache');
+    location.hash = 'done'; show('done'); load();
+  } catch (e) { msg.textContent = ERR.network; msg.className = 'msg err'; }
+  finally { btn.disabled = false; btn.textContent = label; }
+}
+
+async function report(j, btn) {
+  if (!btn.dataset.sure) { btn.dataset.sure = '1'; btn.textContent = 'പണം ചോദിക്കുകയോ വ്യാജമോ ആണോ? ഉറപ്പാണെങ്കിൽ വീണ്ടും തൊടൂ'; return; }
+  btn.disabled = true;
+  try { await api({ action: 'report', id: j.id, client: clientId }); btn.textContent = 'റിപ്പോർട്ട് ചെയ്തു. നന്ദി.'; }
+  catch (e) { btn.disabled = false; }
+}
+
+async function changeJob(action) {
+  const code = $('removeCode').value.trim(), msg = $('removeMsg');
+  if (!removeId || !/^\d{6}$/.test(code)) { msg.textContent = ERR.wrong_code; msg.className = 'msg err'; return; }
+  try {
+    const res = await api({ action: action, id: removeId, code: code });
+    if (res.ok) {
+      const j = JOBS.find(x => x.id === removeId), seek = j && j.type === 'seek';
+      msg.textContent = action === 'filled' ? (seek ? 'ജോലി കിട്ടി' : 'ആളെ കിട്ടി') + ' എന്ന് സൈറ്റിൽ കാണിക്കും. അഭിനന്ദനങ്ങൾ!' : 'സൈറ്റിൽ നിന്ന് നീക്കി.';
+      msg.className = 'msg ok'; localStorage.removeItem('jobsCache'); load();
+    }
+    else { msg.textContent = ERR[res.error] || ERR.network; msg.className = 'msg err'; }
+  } catch (e) { msg.textContent = ERR.network; msg.className = 'msg err'; }
+}
+
+/* ===== ഡെമോ (API_URL ഇല്ലാത്തപ്പോൾ മാത്രം) ===== */
+function demoJobs() {
+  const now = Date.now(), iso = d => new Date(now - d * 864e5).toISOString();
+  return [
+    { id: 'd1', created: iso(0), title: 'സെയിൽസ് സ്റ്റാഫ്', shop: 'ഉദാഹരണ ടെക്സ്റ്റൈൽസ്', place: 'മണ്ണാർക്കാട്', district: 'Palakkad', category: 'shop', salary: '₹12,000 / മാസം', count: 2, details: 'രാവിലെ 9 മുതൽ രാത്രി 8 വരെ. പരിചയം വേണ്ട.', phone: '9000000001', whatsapp: true },
+    { id: 'd2', created: iso(1), title: 'ഡെലിവറി ബോയ്', shop: 'ഉദാഹരണ ബേക്കറി', place: 'പട്ടാമ്പി', district: 'Palakkad', category: 'delivery', salary: '₹600 / ദിവസം', count: 1, details: 'സ്വന്തം ബൈക്കും ലൈസൻസും വേണം.', phone: '9000000002', whatsapp: true },
+    { id: 'd3', created: iso(3), title: 'അക്കൗണ്ടന്റ്', shop: 'ഉദാഹരണ ട്രേഡേഴ്സ്', place: 'പെരിന്തൽമണ്ണ', district: 'Malappuram', category: 'office', salary: '₹15,000 - 18,000', count: 1, details: 'Tally അറിയണം. B.Com.', phone: '9000000003', whatsapp: false },
+    { id: 'd4', created: iso(5), title: 'കിച്ചൺ ഹെൽപ്പർ', shop: 'ഉദാഹരണ ഹോട്ടൽ', place: 'മണ്ണാർക്കാട്', district: 'Palakkad', category: 'hotel', salary: '₹500 / ദിവസം', count: 1, details: 'രാവിലെ 7 മുതൽ.', phone: '', whatsapp: false, filled: true },
+    { id: 'd5', created: iso(0), type: 'seek', title: 'സെയിൽസ്', shop: 'ഉദാഹരണം റഹീം', place: 'മണ്ണാർക്കാട്', district: 'Palakkad', category: 'shop', salary: '1 വർഷം', count: 1, details: 'പ്ലസ് ടു. രാവിലെ മുതൽ വൈകിട്ട് വരെ പറ്റും.', phone: '9000000005', whatsapp: true }
+  ];
+}
+function demoApi(b) {
+  return new Promise(res => setTimeout(() => {
+    if (b.action === 'post') {
+      if ((Date.now() - b.startedAt) / 1000 < 6) return res({ ok: false, error: 'too_fast' });
+      const id = 'd' + Math.random().toString(36).slice(2, 7);
+      const phone = b.phone.replace(/\D/g, '').slice(-10);
+      const j = { id: id, created: new Date().toISOString(), title: b.title.trim(), shop: b.shop.trim(), place: b.place.trim(), district: b.district, category: b.category, salary: b.salary.trim(), count: Number(b.count) || 1, details: b.details.trim(), phone: phone, whatsapp: b.whatsapp };
+      const list = demoJobs(); list.unshift(j); window.demoJobs = () => list;
+      return res({ ok: true, id: id, removeCode: String(Math.floor(100000 + Math.random() * 900000)) });
+    }
+    res({ ok: true });
+  }, 400));
+}
+
+setup();
+</script>
+</body>
+</html>
